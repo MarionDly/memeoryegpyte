@@ -175,6 +175,11 @@ function onCardClick(card) {
     );
     if (foundCard) {
       foundInfoEl.innerHTML = `✨ Tu as trouvé la carte « ${foundCard.name} » !`;
+      // retrigger animation
+      foundInfoEl.classList.remove("highlight");
+      // force reflow to restart CSS animation
+      void foundInfoEl.offsetWidth;
+      foundInfoEl.classList.add("highlight");
     }
 
     firstCard = null;
@@ -245,7 +250,7 @@ function startGame() {
 resetBtn.addEventListener("click", startGame);
 startGame();
 
-// === PAGE DE FIN + CLASSEMENT FIREBASE ===
+// === PAGE DE FIN  ===
 
 // Affiche un petit formulaire pour entrer le prénom
 function showEndScreen() {
@@ -264,53 +269,70 @@ function showEndScreen() {
     .addEventListener("click", savePlayerScore);
 }
 
-// Enregistre le score sur Firebase
-function savePlayerScore() {
+// Remplace la fonction savePlayerScore
+async function savePlayerScore() {
   const name = document.getElementById("player-name").value.trim();
   if (!name) {
-    alert("Entre ton prénom avant d’enregistrer ton score !");
+    alert("Entre ton prénom avant d'enregistrer ton score !");
     return;
   }
 
   const scoreData = {
-    name,
+    name: name,
     score: moves,
-    date: new Date().toISOString(),
+    level: LEVEL
   };
 
-  // 🔥 Envoie sur Firebase (par niveau)
-  db.ref(`scores/${LEVEL}`).push(scoreData, (err) => {
-    if (err) {
-      alert("Erreur lors de l’enregistrement du score : " + err);
-    } else {
-      showLeaderboard();
-    }
-  });
-}
-
-// Affiche le classement global (Top 10)
-function showLeaderboard() {
-  db.ref(`scores/${LEVEL}`)
-    .orderByChild("score")
-    .limitToFirst(10)
-    .once("value", (snapshot) => {
-      const data = snapshot.val();
-      const board = document.getElementById("leaderboard");
-      if (!data) {
-        board.innerHTML = "<p>Aucun score pour le moment.</p>";
-        return;
-      }
-
-      let html = `<h3>🏆 Classement (${LEVEL})</h3><ol>`;
-      Object.values(data).forEach((item) => {
-        html += `<li><b>${item.name}</b> — ${item.score} coups</li>`;
-      });
-      html += "</ol>";
-      board.innerHTML = html;
+  try {
+    const response = await fetch('save_score.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(scoreData)
     });
+
+    const result = await response.json();
+    
+    if (result.success) {
+      showLeaderboard();
+    } else {
+      alert("Erreur lors de l'enregistrement : " + (result.error || "Erreur inconnue"));
+    }
+  } catch (error) {
+    alert("Erreur de connexion au serveur");
+    console.error(error);
+  }
 }
 
-// === DÉMO AUTOMATIQUE SI PAS D’IMAGES ===
+// Remplace la fonction showLeaderboard
+async function showLeaderboard() {
+  try {
+    const response = await fetch(`get_leaderboard.php?level=${LEVEL}`);
+    const result = await response.json();
+    
+    const board = document.getElementById("leaderboard");
+    
+    if (!result.success || !result.scores || result.scores.length === 0) {
+      board.innerHTML = "<p>Aucun score pour le moment.</p>";
+      return;
+    }
+
+    let html = `<h3>🏆 Classement (${LEVEL})</h3><ol>`;
+    result.scores.forEach((item) => {
+      html += `<li><b>${item.name}</b> — ${item.score} coups <small>(${item.date_formatted})</small></li>`;
+    });
+    html += "</ol>";
+    board.innerHTML = html;
+    
+  } catch (error) {
+    console.error("Erreur lors de la récupération du classement:", error);
+    document.getElementById("leaderboard").innerHTML = 
+      "<p>Erreur lors du chargement du classement.</p>";
+  }
+}
+
+// === DÉMO AUTOMATIQUE SI PAS D'IMAGES ===
 if (FRONT_IMAGES.length === 0) {
   const demo = Array.from({ length: TOTAL_PAIRS }, (_, i) => ({
     src: `https://picsum.photos/seed/demo${i}/300/300`,
@@ -318,4 +340,3 @@ if (FRONT_IMAGES.length === 0) {
   }));
   FRONT_IMAGES.push(...demo);
 }
-startGame();

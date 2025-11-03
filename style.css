@@ -24,7 +24,7 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh; /* ✅ prend toute la hauteur */
-  padding: 0;
+  padding: 5px;
   position: relative;
 }
 
@@ -157,37 +157,12 @@ header {
   margin-top: 0px;
   text-align: center;
   padding: 20px;
+  background: linear-gradient(to right, #1e3a5f 0%, #2c5282 50%, #1e3a5f 100%);
   border-radius: 2px;
   position: relative;
 }
-#header-acceuil {
-  background: linear-gradient(to right, #1e3a5f 0%, #2c5282 50%, #1e3a5f 100%);
-}
 
-/* Bouton RETOUR */
-nav {
-  margin-top: 20px;
-  text-align: center;
-}
 
-nav a {
-  display: inline-block;
-  background: linear-gradient(to right, #1e3a5f, #2c5282);
-  color: #d4af37;
-  text-decoration: none;
-  padding: 12px 28px;
-  border-radius: 4px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.3),
-    inset 0 0 0 2px #d4af37;
-  border: none;
-  transition: all 0.25s ease;
-  position: relative;
-  overflow: hidden;
-}
 
 h1 {
   font-size: 26px;
@@ -212,7 +187,7 @@ h1 {
   font-weight: 700;
 }
 
-button {
+button, a {
   appearance: none;
   border: 0;
   background: linear-gradient(to bottom, #d4af37 0%, #b8941f 100%);
@@ -227,11 +202,20 @@ button {
     0 0 0 2px #8b6914;
   text-transform: uppercase;
   letter-spacing: 1px;
+  font-family: Arial;
   font-size: 14px;
   transition: all 0.2s ease;
+  text-decoration: none;
 }
 
-button:hover {
+/* Groupe Rejouer + Accueil côte à côte */
+.actions {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+
+button:hover, a:hover {
   background: linear-gradient(to bottom, #e5c04a 0%, #c9a52a 100%);
   transform: translateY(-2px);
   box-shadow: 
@@ -362,6 +346,49 @@ button:active {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   position: relative;
   font-style: italic;
+}
+
+/* Animation discrète pour attirer l'oeil quand une paire est trouvée */
+.found-info.highlight {
+  animation: foundPulse 3s ease;
+}
+
+@keyframes foundPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(to right, rgba(212, 175, 55, 0.15) 0%, rgba(244, 232, 208, 0.3) 100%);
+  }
+  20% {
+    transform: scale(1.02);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18), 0 0 18px rgba(212, 175, 55, 0.5);
+    background: linear-gradient(to right, rgba(212, 175, 55, 0.28) 0%, rgba(244, 232, 208, 0.45) 100%);
+  }
+  40% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(to right, rgba(212, 175, 55, 0.15) 0%, rgba(244, 232, 208, 0.3) 100%);
+  }
+  60% {
+    transform: scale(1.02);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18), 0 0 18px rgba(212, 175, 55, 0.5);
+    background: linear-gradient(to right, rgba(212, 175, 55, 0.28) 0%, rgba(244, 232, 208, 0.45) 100%);
+  }
+  80% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(to right, rgba(212, 175, 55, 0.15) 0%, rgba(244, 232, 208, 0.3) 100%);
+  }
+  90% {
+    transform: scale(1.02);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18), 0 0 18px rgba(212, 175, 55, 0.5);
+    background: linear-gradient(to right, rgba(212, 175, 55, 0.28) 0%, rgba(244, 232, 208, 0.45) 100%);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(to right, rgba(212, 175, 55, 0.15) 0%, rgba(244, 232, 208, 0.3) 100%);
+  }
 }
 
 .found-info::before {

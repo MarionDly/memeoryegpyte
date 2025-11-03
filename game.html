@@ -16,9 +16,7 @@
         <p id="finished" class="finished">
           🎉 Bravo ! Tout est trouvé en <span id="moves2">0</span> coups.
         </p>
-        <nav>
-          <a href="index.html">Retour à l'accueil</a>
-        </nav>
+        
       </div>
 
       <!-- Partie droite : explications -->
@@ -29,7 +27,10 @@
             <div>Coups : <b id="moves">0</b></div>
             <div>Paires : <b id="pairs">0</b>/<b id="totalPairs">0</b></div>
           </div>
-          <button id="reset">Rejouer</button>
+          <div class="actions">
+            <button id="reset">Rejouer</button>
+            <a href="index.html">Accueil</a>
+          </div>
         </header>
 
         <h2>Comment jouer ?</h2>
@@ -40,33 +41,7 @@
         <div id="found-info" class="found-info"></div>
       </aside>
     </div>
-
-    <!-- === 🔥 SDK Firebase (version navigateur) === -->
-    <!-- ⚙️ Firebase SDK (version compat, fonctionne dans une page HTML simple) -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
-
-    <script>
-      // === CONFIGURATION DE TON PROJET FIREBASE ===
-      const firebaseConfig = {
-        apiKey: "AIzaSyBYLh_Jc6DR9weLYhwvO-ZFouPHf7LVyG0",
-        authDomain: "coloriage-collectif.firebaseapp.com",
-        databaseURL:
-          "https://coloriage-collectif-default-rtdb.europe-west1.firebasedatabase.app",
-        projectId: "coloriage-collectif",
-        storageBucket: "coloriage-collectif.firebasestorage.app",
-        messagingSenderId: "841791568628",
-        appId: "1:841791568628:web:9f3fd7a28461fd8c17fca1",
-        measurementId: "G-7KV288M6EW",
-      };
-
-      // === Initialisation Firebase ===
-      firebase.initializeApp(firebaseConfig);
-      const db = firebase.database();
-      window.db = db; // 👉 accessible dans script.js
-    </script>
-
-    <!-- === Ton script du jeu === -->
+s
     <script src="script.js"></script>
   </body>
 </html>
