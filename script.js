@@ -340,3 +340,35 @@ if (FRONT_IMAGES.length === 0) {
   }));
   FRONT_IMAGES.push(...demo);
 }
+
+// === INACTIVITÉ → RETOUR ACCUEIL (2 minutes) ===
+(function setupInactivityRedirect() {
+  const INACTIVITY_MS = 30 * 1000; // 30 secondes
+  let inactivityTimerId = null;
+
+  function redirectToHomeIfNotAlreadyThere() {
+    // Évite un refresh inutile si on est déjà sur l'accueil
+    const path = location.pathname.toLowerCase();
+    if (path.endsWith("/") || path.endsWith("index.html")) return;
+    location.href = "index.html";
+  }
+
+  function resetInactivityTimer() {
+    if (inactivityTimerId !== null) clearTimeout(inactivityTimerId);
+    inactivityTimerId = setTimeout(redirectToHomeIfNotAlreadyThere, INACTIVITY_MS);
+  }
+
+  // Événements considérés comme activité utilisateur
+  const activityEvents = [
+    "mousemove",
+    "mousedown",
+    "keydown",
+    "touchstart",
+    "scroll",
+    "pointermove",
+  ];
+  activityEvents.forEach((evt) => window.addEventListener(evt, resetInactivityTimer, { passive: true }));
+
+  // Démarre le timer au chargement
+  resetInactivityTimer();
+})();
